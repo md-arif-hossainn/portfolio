@@ -26,10 +26,11 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       onClick={toggle}
       aria-label="Toggle color theme"
       title="Toggle color theme"
-      className={`icon-btn h-10 w-10 ${className}`}
+      className={`icon-btn ${className}`}
     >
-      <Sun size={17} aria-hidden className="dark:hidden" />
-      <Moon size={17} aria-hidden className="hidden dark:block" />
+      {/* Shows the theme you'd switch to. */}
+      <Moon size={18} aria-hidden className="dark:hidden" />
+      <Sun size={18} aria-hidden className="hidden dark:block" />
     </button>
   );
 }

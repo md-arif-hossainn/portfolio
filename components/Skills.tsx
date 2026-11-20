@@ -1,33 +1,32 @@
 import { skillGroups } from '@/lib/data';
 import Reveal from './Reveal';
-import SectionHeading from './SectionHeading';
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-spacing" aria-labelledby="skills-title">
-      <div className="section-shell">
-        <SectionHeading
-          index="02"
-          eyebrow="Skills"
-          title="The toolkit"
-          description="The languages, patterns and platforms I reach for when shipping production mobile software."
-          id="skills-title"
-        />
+    <section id="skills" aria-labelledby="skills-title" className="pb-24 sm:pb-28">
+      <div className="section-shell flex flex-col gap-9">
+        <Reveal className="flex flex-col gap-3">
+          <p className="eyebrow">Toolkit</p>
+          <h2 id="skills-title" className="heading-2">
+            From widget tree to API.
+          </h2>
+        </Reveal>
 
-        {/* Each group is a ruled row rather than a card: label in the rail,
-            skills set as running text so the list reads instead of rattles. */}
-        <ul className="mt-16">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group, i) => (
-            <Reveal as="li" key={group.title} delay={Math.min(i, 4) * 0.05}>
-              <div className="grid gap-3 border-t border-line py-7 lg:grid-cols-[12rem_1fr] lg:gap-12">
-                <h3 className="meta pt-1.5">{group.title}</h3>
-
-                <ul className="flex flex-wrap items-baseline">
+            <Reveal as="li" key={group.title} delay={i * 0.05} className="h-full">
+              <div className="card lift flex h-full flex-col gap-4 p-6">
+                <h3 className="flex items-center gap-2.5 font-semibold">
+                  <span
+                    aria-hidden
+                    className="h-3 w-3 rounded"
+                    style={{ background: group.color, boxShadow: `0 0 14px ${group.color}` }}
+                  />
+                  {group.title}
+                </h3>
+                <ul className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="text-base text-ink-muted after:mx-3 after:text-line-strong after:content-['/'] last:after:content-none sm:text-lg"
-                    >
+                    <li key={skill} className="chip rounded-[10px] px-3 py-1.5 text-sm">
                       {skill}
                     </li>
                   ))}

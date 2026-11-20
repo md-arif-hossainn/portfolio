@@ -1,176 +1,110 @@
-'use client';
-
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { siteConfig, stats } from '@/lib/data';
+import PhoneStack from './PhoneStack';
 
 const socials = [
-  { label: 'GitHub', href: siteConfig.github },
-  { label: 'LinkedIn', href: siteConfig.linkedin },
-  { label: 'Email', href: `mailto:${siteConfig.email}` },
+  { label: 'GitHub ↗', href: siteConfig.github, external: true },
+  { label: 'LinkedIn ↗', href: siteConfig.linkedin, external: true },
+  { label: siteConfig.email, href: `mailto:${siteConfig.email}`, external: false },
 ];
 
 export default function Hero() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const container = {
-    hidden: {},
-    show: {
-      transition: { staggerChildren: shouldReduceMotion ? 0 : 0.06 },
-    },
-  };
-
-  const item = shouldReduceMotion
-    ? { hidden: {}, show: {} }
-    : {
-        hidden: { opacity: 0, y: 20 },
-        show: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
-        },
-      };
-
   return (
-    <section
-      id="hero"
-      className="relative pt-28 sm:pt-32 lg:pt-44"
-      aria-labelledby="hero-heading"
-    >
-      <div className="section-shell relative pb-16 sm:pb-20">
-        <motion.div variants={container} initial="hidden" animate="show">
-          <motion.p
-            variants={item}
-            className="meta flex flex-wrap items-center gap-x-2.5 gap-y-1 text-ink-muted"
-          >
-            <span className="flex items-center gap-2.5">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-              </span>
-              Open to new opportunities
-            </span>
-            <span className="flex items-center gap-2.5">
-              <span aria-hidden className="text-line-strong">
-                /
-              </span>
-              {siteConfig.location}
-            </span>
-          </motion.p>
+    <>
+      <section
+        id="hero"
+        aria-labelledby="hero-heading"
+        className="bg-spot relative pb-16 pt-32 sm:pt-36"
+      >
+        {/* Soft color glows — the only "background" the page has. */}
+        <div aria-hidden className="bg-glow-a pointer-events-none absolute -right-20 -top-28 h-[640px] w-[640px] rounded-full blur-[90px]" />
+        <div aria-hidden className="bg-glow-b pointer-events-none absolute -bottom-56 -left-40 h-[560px] w-[560px] rounded-full blur-[100px]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-canvas" />
 
-          <div className="mt-8 grid items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
-            <div>
-              {/* The name is the single largest element on the page — it scales
-                  with the viewport rather than stepping at breakpoints. */}
-              <motion.h1
-                variants={item}
-                id="hero-heading"
-                className="font-display text-[clamp(3.25rem,11vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.045em] text-ink"
-              >
-                Md Arif
-                <br />
-                Hossain
-              </motion.h1>
-
-              <motion.p
-                variants={item}
-                className="mt-8 max-w-prose-wide text-lg leading-[1.6] text-ink-muted sm:text-xl"
-              >
-                {siteConfig.tagline}
-              </motion.p>
-
-              <motion.p
-                variants={item}
-                className="mt-7 font-display text-xl font-medium tracking-[-0.02em] text-ink lg:hidden"
-              >
-                {siteConfig.title}
-              </motion.p>
+        <div className="section-shell relative flex flex-wrap items-center gap-12">
+          <div className="flex min-w-0 flex-1 basis-[500px] flex-col gap-7">
+            <div className="glass-panel flex items-center gap-3 self-start rounded-full py-1.5 pl-1.5 pr-4">
+              <Image
+                src="/profile.jpg"
+                alt="Portrait of Md Arif Hossain"
+                width={44}
+                height={44}
+                priority
+                className="h-11 w-11 rounded-full border-2 border-accent object-cover object-[50%_25%]"
+              />
+              <div className="flex flex-col leading-snug">
+                <span className="text-[0.9375rem] font-semibold">Hi, I&apos;m Arif</span>
+                <span className="flex items-center gap-2 text-[0.8125rem] text-ink-muted">
+                  <span aria-hidden className="h-2 w-2 rounded-full bg-[#22C55E] shadow-[0_0_0_4px_rgba(34,197,94,0.2)]" />
+                  {siteConfig.availability}
+                </span>
+              </div>
             </div>
 
-            {/* Portrait is a tall rectangle rather than a circle, and sits
-                desaturated until hovered. */}
-            <motion.div
-              variants={item}
-              className="group mt-10 w-40 shrink-0 sm:w-48 lg:mt-0 lg:w-[17rem]"
+            <h1
+              id="hero-heading"
+              className="text-balance font-display text-[clamp(2.625rem,6.2vw,4.875rem)] font-semibold leading-none tracking-[-0.038em]"
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-surface-2">
-                <Image
-                  src="/profile.jpg"
-                  alt="Portrait of Md Arif Hossain"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 10rem, (max-width: 1024px) 12rem, 17rem"
-                  className="media-mute object-cover object-[50%_25%] group-hover:scale-[1.03]"
-                />
-              </div>
-              <p className="meta mt-3 hidden lg:block">{siteConfig.title}</p>
-            </motion.div>
-          </div>
+              I build mobile apps <span className="text-accent">people actually use.</span>
+            </h1>
 
-          <motion.div
-            variants={item}
-            className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-4"
-          >
-            <a href={siteConfig.cvPath} download className="btn-primary">
-              <Download size={16} aria-hidden />
-              Download CV
-            </a>
-            <a href="#contact" className="btn-secondary">
-              Get in touch
-              <ArrowDown size={16} aria-hidden />
-            </a>
+            <p className="max-w-[35rem] text-pretty text-lg leading-relaxed text-ink-muted sm:text-[1.1875rem]">
+              {siteConfig.tagline}
+            </p>
 
-            <ul
-              className="ml-auto flex flex-wrap items-center gap-x-6 gap-y-2"
-              aria-label="Social links"
-            >
-              {socials.map(({ label, href }) => (
-                <li key={label}>
+            <div className="flex flex-wrap gap-3">
+              <a href="#work" className="btn-primary">
+                See my apps
+                <ArrowRight size={18} aria-hidden />
+              </a>
+              <a href="#cv" className="btn-glass">
+                <Download size={18} aria-hidden />
+                Download CV
+              </a>
+            </div>
+
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted" aria-label="Links">
+              {socials.map(({ label, href, external }) => (
+                <li key={href}>
                   <a
                     href={href}
-                    target={href.startsWith('mailto:') ? undefined : '_blank'}
-                    rel={
-                      href.startsWith('mailto:')
-                        ? undefined
-                        : 'noopener noreferrer'
-                    }
-                    className="link-wipe font-mono text-xs uppercase tracking-[0.14em] text-ink-muted transition-colors hover:text-ink"
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    className="transition-colors hover:text-accent"
                   >
                     {label}
-                    <ArrowUpRight size={13} aria-hidden />
                   </a>
                 </li>
               ))}
             </ul>
-          </motion.div>
-        </motion.div>
+          </div>
 
-        {/* Stats sit on a hairline grid — no boxes, the numbers carry it. */}
-        <motion.dl
-          variants={item}
-          initial="hidden"
-          animate="show"
-          className="mt-16 grid grid-cols-3 border-t border-line sm:mt-20"
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={`pt-5 sm:pt-7 ${
-                i > 0 ? 'border-l border-line pl-4 sm:pl-8' : ''
-              }`}
-            >
-              <dt className="sr-only">{stat.label}</dt>
-              <dd>
-                <span className="block font-display text-[2rem] font-medium leading-none tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">
+          <PhoneStack />
+        </div>
+      </section>
+
+      <section aria-label="At a glance" className="relative">
+        <div className="section-shell">
+          <dl className="card grid grid-cols-2 overflow-hidden lg:grid-cols-4">
+            {stats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={`flex flex-col gap-1 px-6 py-6 sm:px-8 sm:py-7 ${
+                  i % 2 === 1 ? 'border-l border-line' : ''
+                } ${i >= 2 ? 'border-t border-line lg:border-t-0' : ''} ${
+                  i === 2 ? 'lg:border-l' : ''
+                }`}
+              >
+                <dt className="order-2 text-sm text-ink-muted">{stat.label}</dt>
+                <dd className="order-1 font-display text-[2.25rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[2.875rem]">
                   {stat.value}
-                </span>
-                <span className="meta mt-3 block">{stat.label}</span>
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
-      </div>
-    </section>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </>
   );
 }

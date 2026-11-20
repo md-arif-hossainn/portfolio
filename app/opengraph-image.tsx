@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Md Arif Hossain — Flutter & Android Developer';
+export const alt = 'Md Arif Hossain — Mobile Software Engineer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -16,7 +16,7 @@ export default function OpengraphImage() {
           flexDirection: 'column',
           justifyContent: 'center',
           padding: '80px',
-          background: '#FAFAF8',
+          background: 'radial-gradient(120% 90% at 85% 0%, #123B30 0%, #0A0C10 60%)',
         }}
       >
         <div
@@ -28,17 +28,17 @@ export default function OpengraphImage() {
             fontWeight: 500,
             letterSpacing: 4,
             textTransform: 'uppercase',
-            color: '#A4461F',
+            color: '#7CF5C3',
           }}
         >
           <div
             style={{
               width: 48,
               height: 2,
-              background: '#A4461F',
+              background: '#7CF5C3',
             }}
           />
-          Portfolio
+          Open to roles across Europe
         </div>
 
         <div
@@ -47,7 +47,7 @@ export default function OpengraphImage() {
             fontSize: 92,
             fontWeight: 500,
             letterSpacing: -4,
-            color: '#1A1A17',
+            color: '#ECEFF4',
           }}
         >
           Md Arif Hossain
@@ -58,10 +58,10 @@ export default function OpengraphImage() {
             marginTop: 16,
             fontSize: 34,
             fontWeight: 400,
-            color: '#56564E',
+            color: '#C9CED8',
           }}
         >
-          Software Engineer II — Flutter &amp; Android
+          Mobile Software Engineer — Flutter &amp; Android
         </div>
 
         <div
@@ -69,7 +69,7 @@ export default function OpengraphImage() {
             marginTop: 28,
             fontSize: 28,
             lineHeight: 1.4,
-            color: '#6E6E64',
+            color: '#A9B0BE',
             maxWidth: 900,
           }}
         >

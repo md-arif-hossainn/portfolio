@@ -75,56 +75,58 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass border-b border-line' : 'border-b border-transparent'
+      className={`nav-glass fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled ? 'border-line' : 'border-transparent'
       }`}
     >
       <nav
         aria-label="Primary"
-        className="section-shell flex h-16 items-center justify-between sm:h-20"
+        className="section-shell flex h-[4.5rem] items-center justify-between gap-4"
       >
         <a
           href="#hero"
-          className="font-display text-[0.95rem] font-medium tracking-[-0.02em] text-ink transition-colors hover:text-accent"
+          className="flex items-center gap-3 font-display text-lg font-bold tracking-[-0.01em] text-ink"
         >
-          Md Arif Hossain
+          <span
+            aria-hidden
+            className="flex h-[2.375rem] w-[2.375rem] items-center justify-center rounded-xl bg-accent-solid text-[0.9375rem] font-bold text-accent-fg"
+            style={{
+              boxShadow:
+                'inset 0 1px 0 rgba(255,255,255,0.45), 0 6px 16px var(--accent-shadow)',
+            }}
+          >
+            MA
+          </span>
+          {siteConfig.name}
         </a>
 
-        <ul className="hidden items-center gap-7 md:flex">
-          {navLinks.map((link) => {
-            const isActive = active === link.href.slice(1);
-            return (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`relative block py-1 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-colors ${
-                    isActive ? 'text-ink' : 'text-ink-subtle hover:text-ink'
-                  }`}
-                >
-                  {link.label}
-                  {isActive ? (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute -bottom-0.5 left-0 h-px w-full bg-accent"
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  ) : null}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="flex items-center gap-1">
+          <ul className="hidden items-center gap-1 md:flex">
+            {navLinks.map((link) => {
+              const isActive = active === link.href.slice(1);
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`block rounded-full px-3.5 py-2.5 text-[0.9375rem] transition-colors ${
+                      isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
+          <ThemeToggle className="mx-1.5" />
 
           <a
-            href={siteConfig.cvPath}
-            download
-            className="hidden rounded-full bg-accent-solid px-5 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-accent-fg transition-opacity duration-300 hover:opacity-85 md:inline-flex"
+            href="#contact"
+            className="hidden rounded-full bg-ink px-[1.125rem] py-2.5 text-[0.9375rem] font-semibold text-canvas transition-opacity hover:opacity-90 md:inline-flex"
           >
-            CV
+            Contact
           </a>
 
           <button
@@ -133,7 +135,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="icon-btn h-10 w-10 md:hidden"
+            className="icon-btn md:hidden"
           >
             {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
@@ -148,30 +150,24 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-line bg-canvas md:hidden"
+            className="overflow-hidden border-t border-line md:hidden"
           >
             <ul className="section-shell flex flex-col py-2">
-              {navLinks.map((link, i) => (
+              {[...navLinks, { label: 'Contact', href: '#contact' }].map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={(event) => handleMobileNavClick(event, link.href)}
-                    className="flex items-baseline gap-4 border-b border-line py-4 text-ink transition-colors hover:text-accent"
+                    className="block border-b border-line py-4 font-display text-xl font-semibold tracking-[-0.02em] text-ink transition-colors hover:text-accent"
                   >
-                    <span className="meta">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-display text-xl font-medium tracking-[-0.02em]">
-                      {link.label}
-                    </span>
+                    {link.label}
                   </a>
                 </li>
               ))}
               <li className="py-5">
                 <a
-                  href={siteConfig.cvPath}
-                  download
-                  onClick={() => setOpen(false)}
+                  href="#cv"
+                  onClick={(event) => handleMobileNavClick(event, '#cv')}
                   className="btn-primary w-full"
                 >
                   Download CV

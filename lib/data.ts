@@ -1,235 +1,62 @@
 export const siteConfig = {
   name: 'Md Arif Hossain',
-  title: 'Software Engineer II — Flutter & Android Developer',
+  title: 'Mobile Software Engineer — Flutter & Android',
   tagline:
-    'I build high-performance, scalable mobile apps used by hundreds of thousands across Bangladesh — from vehicle tracking systems to AI-powered fitness apps.',
+    'Flutter & Android engineer with 4+ years of shipping production apps — from a 500K-download vehicle tracker to AI-powered nutrition and speaking coaches. I own the app end to end, backend included.',
   email: 'arif.dev24@gmail.com',
   phone: '+880 1701585073',
   phoneHref: '+8801701585073',
   location: 'Dhaka, Bangladesh',
+  availability: 'Open to roles across Europe · EU Blue Card',
   github: 'https://github.com/md-arif-hossainn',
   linkedin: 'https://www.linkedin.com/in/md-arif-hossainn/',
+  /** General-purpose CV. */
   cvPath: '/Md_Arif_Hossain_CV.pdf',
+  /** CV with the Europe relocation line. */
+  cvEuropePath: '/Md_Arif_Hossain_CV_Europe.pdf',
   url: 'https://mdarifhossain.vercel.app',
 } as const;
 
 export const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
+  { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Relocation', href: '#europe' },
 ] as const;
 
-export const aboutParagraphs = [
-  "I'm a Software Engineer with 4+ years of experience building mobile products with Flutter, Kotlin and Android. Today I'm a Software Engineer II at Nagorik Technologies, where I lead mobile work end to end — from first architecture sketch to a shipped release.",
-  "I've shipped 10+ production apps — one past 500K downloads and two more past 100K. My focus is the unglamorous work that keeps apps alive at that scale: clean architecture, secure payment gateway integrations, and modernizing legacy codebases so they stop crashing and start scaling.",
-  'I hold a BSc in Computer Science & Engineering from Daffodil International University (CGPA 3.54/4), where I maintained a 50% academic excellence waiver every semester.',
-];
-
 export const stats = [
-  { value: '4+', label: 'Years experience' },
-  { value: '10+', label: 'Apps shipped' },
+  { value: '4+', label: 'Years building mobile apps' },
+  { value: '10+', label: 'Apps shipped to both stores' },
   { value: '700K+', label: 'Combined downloads' },
+  { value: '4.5★', label: 'Top store rating (Deen)' },
 ];
 
-export const skillGroups = [
-  {
-    title: 'Languages',
-    skills: ['Dart', 'Kotlin', 'Java', 'C', 'C++'],
-  },
-  {
-    title: 'Mobile',
-    skills: [
-      'Flutter',
-      'Android SDK',
-      'Cross-Platform Development',
-      'Custom Widgets',
-      'Material Design',
-      'Responsive & Adaptive UI',
-      'Animations',
-      'Platform Channels',
-      'Isolates & Concurrency',
-    ],
-  },
-  {
-    title: 'Architecture & Patterns',
-    skills: ['Clean Architecture', 'MVVM', 'SOLID Principles', 'OOP'],
-  },
-  {
-    title: 'State Management',
-    skills: ['Riverpod', 'Bloc', 'Cubit', 'GetX', 'StateNotifier', 'LiveData'],
-  },
-  {
-    title: 'Tools & Practices',
-    skills: [
-      'Git',
-      'CI/CD',
-      'Android Studio',
-      'Flutter DevTools',
-      'Performance Profiling',
-      'Agile',
-      'Testing',
-    ],
-  },
-  {
-    title: 'Backend & Data',
-    skills: [
-      'REST API Integration',
-      'Retrofit',
-      'Firebase',
-      'SQLite',
-      'ROOM',
-      'Coroutines',
-    ],
-  },
-  {
-    title: 'Other',
-    skills: [
-      'Payment Gateway Integration (bKash, international)',
-      'In-App Purchase',
-      'Push Notifications',
-      'Deep Linking',
-      'WorkManager',
-      'Security',
-    ],
-  },
-];
+export type StoreLink = { label: string; href: string };
 
-export const experience = [
-  {
-    company: 'Nagorik Technologies Ltd',
-    location: 'Mirpur DOHS, Dhaka',
-    role: 'Software Engineer II',
-    period: 'Feb 2025 – Present',
-    current: true,
-    points: [
-      'Led end-to-end development of 10+ mobile apps from concept to deployment, focused on performance, scalability and maintainability.',
-      'Modernized legacy systems by migrating them to the latest tech stacks — improving stability and reducing crash rates.',
-      'Engineered secure local and international payment gateway integrations.',
-      'Championed code quality through structured reviews and modular architecture.',
-    ],
-  },
-  {
-    company: 'Nexdecade Technology Pvt Ltd',
-    location: 'Dhaka, Bangladesh',
-    role: 'Android Developer',
-    period: 'Aug 2023 – Jan 2025',
-    current: false,
-    points: [
-      'Built and launched a VTS (Vehicle Tracking System) app from scratch, outperforming the previous version.',
-      'Collaborated closely with product and design teams, contributing to a 15% increase in user satisfaction scores.',
-      'Built advanced customer segmentation with graphical data representations.',
-      'Integrated multiple third-party services, driving a 30% increase in customer engagement over four months.',
-    ],
-  },
-  {
-    company: 'Dynamic Megasoft Limited',
-    location: 'Dhaka, Bangladesh',
-    role: 'Software Developer',
-    period: 'Sep 2022 – Jul 2023',
-    current: false,
-    points: [
-      'Built a fast data retrieval system using Retrofit, LiveData and Coroutines within a multi-module architecture.',
-      'Designed and implemented an in-house NGO management system.',
-      'Optimized app performance across a wide range of device sizes and orientations.',
-    ],
-  },
-];
-
-export type Project = {
+export type FeaturedProject = {
   name: string;
-  subtitle: string;
+  tagline: string;
+  badge: string;
   description: string;
   tech: string[];
-  badge?: string;
-  image: string;
-  accentFrom: string;
-  accentTo: string;
-  /** The lead entry: set larger and loaded with priority. */
-  featured?: boolean;
-  /** Public store listings. Rendered as separate buttons, so a card can have both. */
-  links?: { label: 'Google Play' | 'App Store'; href: string }[];
+  links: StoreLink[];
+  /** Banner background. */
+  banner: string;
+  /** Glossy app-icon fill. */
+  icon: string;
+  iconGlyph: 'clock' | 'mic';
+  /** Subtitle color on the banner. */
+  taglineColor: string;
 };
 
-export const projects: Project[] = [
-  {
-    name: 'GP VTS',
-    subtitle: 'Vehicle Tracking System',
-    description:
-      'The leading vehicle tracking app in Bangladesh, rated 4.1★ by 1,500+ reviewers. Nationwide 24-hour real-time tracking, emergency engine blocking, geo-fence and over-speed alerts, plus trip, mileage and fuel-consumption reporting across a whole fleet.',
-    tech: ['Flutter', 'Riverpod', 'SOLID', 'REST API'],
-    badge: '500K+ Downloads',
-    image: '/projects/gp-vts.svg',
-    accentFrom: '#2563EB',
-    accentTo: '#60A5FA',
-    featured: true,
-    links: [
-      {
-        label: 'Google Play',
-        href: 'https://play.google.com/store/apps/details?id=com.grameenphone.vts',
-      },
-      {
-        label: 'App Store',
-        href: 'https://apps.apple.com/us/app/grameenphone-vehicle-tracking/id971702615',
-      },
-    ],
-  },
-  {
-    name: 'Jeeto',
-    subtitle: 'Competitive Quiz Platform',
-    description:
-      'A competitive quiz platform with 30+ categories and 250+ topics, plus daily live quizzes and prize tournaments that kept 100K+ players coming back.',
-    tech: ['Flutter', 'Clean Architecture', 'Firebase'],
-    badge: '100K+ Downloads',
-    image: '/projects/jeeto.svg',
-    accentFrom: '#7C3AED',
-    accentTo: '#A78BFA',
-    links: [
-      {
-        label: 'App Store',
-        href: 'https://apps.apple.com/us/app/jeeto/id1642685295',
-      },
-    ],
-  },
-  {
-    name: 'Deen',
-    subtitle: 'Islamic Companion App',
-    description:
-      'A complete Islamic companion rated 4.5★ on Google Play: prayer times with adhan alerts, the full Quran with audio recitation and translations, Hadith and Dua collections, Qibla compass, Tasbih counter and Zakat calculator — localized across English, Arabic and Bangla.',
-    tech: [
-      'Flutter',
-      'Clean Architecture',
-      'Localization',
-      'In-App Purchase',
-      'Push Notifications',
-    ],
-    badge: '100K+ Downloads',
-    image: '/projects/deen.svg',
-    accentFrom: '#0F766E',
-    accentTo: '#5EEAD4',
-    links: [
-      {
-        label: 'Google Play',
-        href: 'https://play.google.com/store/apps/details?id=tech.nagorik.deen',
-      },
-      {
-        label: 'App Store',
-        href: 'https://apps.apple.com/ie/app/deen-pro-quran-prayer-athan/id6450675915',
-      },
-    ],
-  },
+export const featuredProjects: FeaturedProject[] = [
   {
     name: 'DailyCal AI',
-    subtitle: 'Track Your Bites',
+    tagline: 'Snap a meal, get the macros.',
+    badge: 'AI · Full stack',
     description:
-      'An AI-powered nutrition tracker: photograph a meal and get instant calories and macros. Adds diet planning, water and exercise logging, weight history with Apple Health sync, and subscription billing.',
-    tech: ['Flutter', 'GetX', 'Clean Architecture', 'AI', 'In-App Purchase'],
-    badge: 'AI-Powered',
-    image: '/projects/dailycal-ai.svg',
-    accentFrom: '#059669',
-    accentTo: '#34D399',
+      'AI nutrition tracker: photograph a meal to get calories and macros, with diet plans, water and exercise logging, Apple Health sync, meal-reminder notifications and RevenueCat subscriptions. Built end to end, including the NestJS + Supabase backend.',
+    tech: ['Flutter', 'Bloc', 'Clean Architecture', 'NestJS', 'Supabase', 'RevenueCat'],
     links: [
       {
         label: 'Google Play',
@@ -240,24 +67,27 @@ export const projects: Project[] = [
         href: 'https://apps.apple.com/ie/app/daily-cal-track-your-bites/id6745953709',
       },
     ],
+    banner:
+      'radial-gradient(80% 120% at 85% 10%, #6EE7B7 0%, rgba(110,231,183,0) 55%), linear-gradient(135deg, #022C22, #065F46 55%, #10B981)',
+    icon: 'linear-gradient(160deg, #6EE7B7, #059669 60%, #047857)',
+    iconGlyph: 'clock',
+    taglineColor: '#D1FAE5',
   },
   {
     name: 'FluentAI',
-    subtitle: 'AI English Speaking Coach',
+    tagline: 'Speak English with confidence.',
+    badge: 'Voice AI · Full stack',
     description:
-      'An AI speaking coach built around the hard part of a language — talking. Learners hold a spoken conversation through roleplay, debate, voice journal and daily missions, then get scored on pronunciation, fluency, grammar and vocabulary, down to the exact words they mispronounced. Localized in English, Bengali and Portuguese, with subscription billing.',
+      'Voice-first AI speaking coach: roleplay, debate and daily missions, scored on pronunciation, fluency, grammar and vocabulary. Daily practice notifications, localized in English, Bengali and Portuguese, with RevenueCat subscriptions. Owned the app and its NestJS API on Supabase, deployed to Vercel.',
     tech: [
       'Flutter',
+      'Bloc',
       'Clean Architecture',
-      'AI',
-      'Speech-to-Text',
-      'Localization',
-      'In-App Purchase',
+      'Speech-to-text',
+      'NestJS',
+      'Supabase',
+      'RevenueCat',
     ],
-    badge: 'Voice AI',
-    image: '/projects/fluentai.svg',
-    accentFrom: '#7E22CE',
-    accentTo: '#E879F9',
     links: [
       {
         label: 'Google Play',
@@ -268,99 +98,197 @@ export const projects: Project[] = [
         href: 'https://apps.apple.com/app/fluentai-learn-english-with-ai/id6759645526',
       },
     ],
+    banner:
+      'radial-gradient(80% 120% at 85% 10%, #F0ABFC 0%, rgba(240,171,252,0) 55%), linear-gradient(135deg, #1E0538, #6B21A8 55%, #C026D3)',
+    icon: 'linear-gradient(160deg, #F0ABFC, #A855F7 55%, #7E22CE)',
+    iconGlyph: 'mic',
+    taglineColor: '#F5D0FE',
+  },
+];
+
+export type Project = {
+  name: string;
+  mark: string;
+  badge: string;
+  description: string;
+  tech: string;
+  links: StoreLink[];
+  /** Glossy app-icon fill and its colored shadow. */
+  tile: string;
+  tileShadow: string;
+};
+
+export const projects: Project[] = [
+  {
+    name: 'Vehicle Tracking Apps',
+    mark: 'VT',
+    badge: '500K+ · 4.1★',
+    description:
+      'GP VTS, M2M Vehicle Tracker and Nexdecade VTS: real-time GPS fleet tracking, remote engine blocking, geo-fence and over-speed alerts, and trip, fuel and expense reports.',
+    tech: 'Flutter · Riverpod · Google Maps',
+    links: [
+      {
+        label: 'GP VTS',
+        href: 'https://play.google.com/store/apps/details?id=com.grameenphone.vts',
+      },
+      { label: 'M2M', href: 'https://play.google.com/store/apps/details?id=com.m2mbd.vts' },
+      {
+        label: 'Nexdecade',
+        href: 'https://play.google.com/store/apps/details?id=com.nexdecade.vts',
+      },
+    ],
+    tile: 'linear-gradient(160deg, #93C5FD, #2563EB 55%, #1D4ED8)',
+    tileShadow: 'rgba(37,99,235,0.35)',
+  },
+  {
+    name: 'Deen',
+    mark: 'De',
+    badge: '100K+ · 4.5★',
+    description:
+      'Prayer times with alerts, Quran audio and translations and a Qibla compass, localized in English, Arabic (right-to-left) and Bangla.',
+    tech: 'Flutter · Localization · In-app purchase',
+    links: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=tech.nagorik.deen',
+      },
+      {
+        label: 'App Store',
+        href: 'https://apps.apple.com/ie/app/deen-pro-quran-prayer-athan/id6450675915',
+      },
+    ],
+    tile: 'linear-gradient(160deg, #5EEAD4, #0D9488 55%, #0F766E)',
+    tileShadow: 'rgba(13,148,136,0.35)',
+  },
+  {
+    name: 'Jeeto',
+    mark: 'Je',
+    badge: '100K+',
+    description:
+      'Competitive quiz platform with live daily quizzes, tournaments and friend challenges across 30+ categories and 250+ topics.',
+    tech: 'Flutter · Clean Architecture · Firebase',
+    links: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=tech.nagorik.jeeto',
+      },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/jeeto/id1642685295' },
+    ],
+    tile: 'linear-gradient(160deg, #C4B5FD, #7C3AED 55%, #6D28D9)',
+    tileShadow: 'rgba(124,58,237,0.35)',
   },
   {
     name: 'Deal Finder',
-    subtitle: 'Consumer Deals Platform',
+    mark: 'DF',
+    badge: '10K+',
     description:
-      'A deals aggregator spanning travel, hotels, dining, fashion, home goods and electronics — with bKash and Robi service integrations built in.',
-    tech: ['Flutter', 'Clean Architecture', 'bKash'],
-    badge: '10K+ Downloads',
-    image: '/projects/deal-finder.svg',
-    accentFrom: '#EA580C',
-    accentTo: '#FB923C',
+      'Nationwide deals across travel, hotels, dining, fashion and electronics, with bKash mobile payments and Robi telecom integrations.',
+    tech: 'Flutter · Clean Architecture',
     links: [
       {
         label: 'Google Play',
         href: 'https://play.google.com/store/apps/details?id=bd.com.dealfinder.deals',
       },
-    ],
-  },
-  {
-    name: 'M2M Vehicle Tracker',
-    subtitle: 'Fleet Management',
-    description:
-      'Real-time GPS fleet tracking rated 4.0★: live location, engine blocking, geo-fence and over-speed alerts, document-renewal reminders and 14+ analytical reports for operations teams.',
-    tech: ['Flutter', 'Riverpod', 'SOLID', 'Google Maps'],
-    badge: '10K+ Downloads',
-    image: '/projects/m2m.svg',
-    accentFrom: '#0891B2',
-    accentTo: '#22D3EE',
-    links: [
-      {
-        label: 'Google Play',
-        href: 'https://play.google.com/store/apps/details?id=com.m2mbd.vts',
-      },
       {
         label: 'App Store',
-        href: 'https://apps.apple.com/us/app/m2m-vehicle-tracking-system/id1472843586',
+        href: 'https://apps.apple.com/us/app/dealfinder-offer-discount/id6504609108',
       },
+    ],
+    tile: 'linear-gradient(160deg, #FDBA74, #EA580C 55%, #C2410C)',
+    tileShadow: 'rgba(234,88,12,0.35)',
+  },
+];
+
+export const about =
+  "I'm a Software Engineer II at Nagorik Technologies, leading mobile work end to end. Before that I rebuilt Bangladesh's leading vehicle tracking app at Nexdecade. I care about the unglamorous parts that keep apps alive at scale: clean architecture, secure payments and code that the next developer can read.";
+
+export const relocation = [
+  'Open to Germany and all of Europe',
+  'EU Blue Card route',
+  'English: fluent',
+  'Remote interviews welcome',
+];
+
+export const experience = [
+  {
+    company: 'Nagorik Technologies',
+    location: 'Dhaka',
+    role: 'Software Engineer II',
+    period: 'Feb 2025 – Present',
+    current: true,
+    points: [
+      'Lead mobile development end to end on 10+ Flutter apps, from architecture to Play Store and App Store release.',
+      'Migrated legacy apps to current Flutter stacks and Clean Architecture, improving stability and reducing crashes.',
+      'Built secure bKash and international payment and subscription flows.',
     ],
   },
   {
-    name: 'RapidRide',
-    subtitle: 'Ride-Hailing Platform',
-    description:
-      'A full-stack Uber-like system with separate driver and rider apps, real-time ride requests, Google Maps navigation, push notifications and an admin web panel.',
-    tech: ['Flutter', 'Google Maps API', 'Firebase'],
-    badge: 'Personal Project',
-    image: '/projects/rapidride.svg',
-    accentFrom: '#DB2777',
-    accentTo: '#F472B6',
+    company: 'Nexdecade Technology',
+    location: 'Dhaka',
+    role: 'Android Developer',
+    period: 'Aug 2023 – Jan 2025',
+    current: false,
+    points: [
+      'Rebuilt the GP VTS vehicle tracking app from scratch in Flutter with Riverpod; it now has 500K+ downloads.',
+      'Raised user satisfaction scores by 15% with a new UI built alongside product and design.',
+      'Integrated third-party services that lifted customer engagement by 30% in four months.',
+    ],
   },
   {
-    name: 'NGO Management System',
-    subtitle: 'Operations Suite',
-    description:
-      'A complete management app for NGOs covering branches, customers, loans, installments and employees — built for field teams with unreliable connectivity.',
-    tech: ['Kotlin', 'MVVM', 'Retrofit', 'LiveData'],
-    image: '/projects/ngo.svg',
-    accentFrom: '#4F46E5',
-    accentTo: '#818CF8',
-  },
-  {
-    name: 'Foody',
-    subtitle: 'Recipe App',
-    description:
-      'A recipe app with full offline support, rich filtering, favorites and dark/light themes — backed by a ROOM cache so it works with no connection at all.',
-    tech: ['Kotlin', 'MVVM', 'ROOM', 'Retrofit'],
-    badge: 'Personal Project',
-    image: '/projects/foody.svg',
-    accentFrom: '#CA8A04',
-    accentTo: '#FACC15',
+    company: 'Dynamic Megasoft',
+    location: 'Dhaka',
+    role: 'Software Developer',
+    period: 'Sep 2022 – Jul 2023',
+    current: false,
+    points: [
+      'Built an NGO management app in Kotlin (MVVM, Retrofit, Coroutines) for loans, installments, branches and staff.',
+      'Designed the data layer of a multi-module Android app for faster create, update and fetch operations.',
+    ],
   },
 ];
 
-export const education = [
+export const skillGroups = [
   {
-    title: 'BSc in Computer Science & Engineering',
-    org: 'Daffodil International University',
-    period: '2018 – 2022',
-    detail: 'CGPA 3.54 / 4.00',
+    title: 'Mobile',
+    color: '#10B981',
+    skills: ['Flutter', 'Dart', 'Kotlin', 'Android SDK', 'Java', 'Platform Channels', 'Isolates'],
+  },
+  {
+    title: 'Architecture & state',
+    color: '#8B5CF6',
+    skills: ['Clean Architecture', 'MVVM', 'SOLID', 'Bloc / Cubit', 'Riverpod', 'GetX', 'Coroutines'],
+  },
+  {
+    title: 'Backend & web',
+    color: '#3B82F6',
+    skills: ['NestJS', 'Supabase', 'PostgreSQL', 'REST APIs', 'Vercel', 'Next.js', 'Tailwind CSS'],
+  },
+  {
+    title: 'Product & delivery',
+    color: '#F59E0B',
+    skills: [
+      'RevenueCat',
+      'bKash & payments',
+      'Push notifications',
+      'Google Maps',
+      'Firebase',
+      'Testing',
+      'CI/CD',
+    ],
   },
 ];
 
-export const awards = [
-  {
-    title: 'Academic Excellence Waiver',
-    org: 'Daffodil International University',
-    detail:
-      '50% tuition waiver maintained every semester for outstanding academic performance.',
-  },
-  {
-    title: 'Mobile Application Development Certification',
-    org: 'Skills for Employment Investment Program (SEIP), Bangladesh',
-    detail:
-      'Government-backed professional certification in mobile application development.',
-  },
-];
+export const education = {
+  title: 'BSc in Computer Science and Engineering',
+  org: 'Daffodil International University',
+  period: '2018 – 2022',
+  detail:
+    'CGPA 3.54 / 4.00 · 50% academic excellence waiver held every semester · Mobile Application Development certification (SEIP)',
+};
+
+export const volunteering = {
+  title: 'Executive Member, DIU Voluntary Service Club',
+  period: '2021 – 2022',
+  detail:
+    'Planned campus volunteer initiatives, community outreach and student events. Certificate of Appreciation, 2021–2022 term.',
+};

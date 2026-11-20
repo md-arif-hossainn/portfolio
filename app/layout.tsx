@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 import { siteConfig } from '@/lib/data';
 import './globals.css';
 
@@ -9,36 +9,28 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-// Inter Tight carries the display sizes: same skeleton as the body face, but
-// it holds together at the very large, tightly tracked headline sizes.
-const interTight = Inter_Tight({
+// Space Grotesk carries headings and big numbers; Inter does everything else.
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600'],
+  weight: ['500', '600', '700'],
   variable: '--font-display',
 });
 
-// Mono is reserved for micro-typography — section numbers, labels, metadata.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['400', '500'],
-  variable: '--font-mono',
-});
-
 const description =
-  "Software Engineer II with 4+ years building high-performance Flutter and Android apps — including Bangladesh's leading vehicle tracking app, with 500K+ downloads.";
+  'Flutter & Android engineer with 4+ years shipping production apps — 10+ apps, 700K+ downloads, backends included. Open to relocation across Europe.';
 
 /**
  * Runs before first paint so the correct theme is applied with no flash of the
- * wrong colors. Kept tiny and dependency-free on purpose.
+ * wrong colors. The design is dark-first: visitors get dark unless they've
+ * picked light with the toggle. Kept tiny and dependency-free on purpose.
  */
-const themeScript = `(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var e=document.documentElement;e.classList.toggle('dark',d);e.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
+const themeScript = `(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':true;var e=document.documentElement;e.classList.toggle('dark',d);e.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'Md Arif Hossain — Flutter & Android Developer',
+    default: 'Md Arif Hossain — Mobile Software Engineer',
     template: '%s | Md Arif Hossain',
   },
   description,
@@ -52,7 +44,11 @@ export const metadata: Metadata = {
     'Riverpod',
     'Bloc',
     'Clean Architecture',
-    'Bangladesh',
+    'NestJS',
+    'Supabase',
+    'Europe',
+    'Germany',
+    'EU Blue Card',
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -60,13 +56,13 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteConfig.url,
-    title: 'Md Arif Hossain — Flutter & Android Developer',
+    title: 'Md Arif Hossain — Mobile Software Engineer',
     description,
     siteName: 'Md Arif Hossain',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Md Arif Hossain — Flutter & Android Developer',
+    title: 'Md Arif Hossain — Mobile Software Engineer',
     description,
   },
   // Icons and social images come from app/icon.svg, app/apple-icon.tsx and
@@ -79,8 +75,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAFAF8' },
-    { media: '(prefers-color-scheme: dark)', color: '#0E0E0D' },
+    { media: '(prefers-color-scheme: light)', color: '#F5F6F8' },
+    { media: '(prefers-color-scheme: dark)', color: '#0A0C10' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -90,7 +86,7 @@ const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: siteConfig.name,
-  jobTitle: 'Software Engineer II — Flutter & Android Developer',
+  jobTitle: 'Mobile Software Engineer — Flutter & Android',
   email: `mailto:${siteConfig.email}`,
   telephone: siteConfig.phoneHref,
   url: siteConfig.url,
@@ -120,7 +116,7 @@ export default function RootLayout({
       lang="en"
       // The theme script mutates <html> before React hydrates.
       suppressHydrationWarning
-      className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${inter.variable} ${spaceGrotesk.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

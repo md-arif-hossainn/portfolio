@@ -64,7 +64,7 @@ export default function ContactForm() {
   const submitting = status === 'submitting';
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="border-t border-line pt-8">
+    <form onSubmit={handleSubmit} noValidate className="lg:pt-2">
       <div className="space-y-7">
         <Field
           id="name"

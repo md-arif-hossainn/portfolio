@@ -26,15 +26,15 @@ const config: Config = {
         },
         ink: {
           DEFAULT: withVar('ink'),
+          soft: withVar('ink-soft'),
           muted: withVar('ink-muted'),
           subtle: withVar('ink-subtle'),
         },
         accent: {
           DEFAULT: withVar('accent'),
-          hover: withVar('accent-hover'),
           solid: withVar('accent-solid'),
           fg: withVar('accent-fg'),
-          soft: withVar('accent-soft'),
+          sub: withVar('accent-sub'),
         },
       },
       fontFamily: {
@@ -55,11 +55,10 @@ const config: Config = {
         ],
       },
       maxWidth: {
-        content: '78rem',
+        content: '76rem',
         /* A comfortable measure for running text — roughly 70 characters. */
         'prose-wide': '38rem',
       },
-      /* No elevation scale: hairlines carry the structure, not shadows. */
     },
   },
   plugins: [],
