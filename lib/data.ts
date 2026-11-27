@@ -225,7 +225,7 @@ export const experience = [
   {
     company: 'Nexdecade Technology',
     location: 'Dhaka',
-    role: 'Android Developer',
+    role: 'Jr. Flutter Developer',
     period: 'Aug 2023 – Jan 2025',
     current: false,
     points: [
@@ -238,7 +238,7 @@ export const experience = [
     company: 'Dynamic Megasoft',
     location: 'Dhaka',
     role: 'Software Developer',
-    period: 'Sep 2022 – Jul 2023',
+    period: 'Oct 2022 – Jul 2023',
     current: false,
     points: [
       'Built an NGO management app in Kotlin (MVVM, Retrofit, Coroutines) for loans, installments, branches and staff.',
